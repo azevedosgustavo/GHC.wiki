@@ -132,16 +132,3 @@ Durante o processo, a janela mostra o andamento. A imagem registra a etapa **Ver
 Ao terminar, aparece a mensagem **Instalação concluída**. Confirme em **OK** para fechar o aviso.
 
 <p><img src="https://github.com/user-attachments/assets/69e2e75d-3b8a-45d4-b150-dcfe278811ad" width="638" alt="Mensagem de instalação concluída" /></p>
-
-## Checklist de validação manual
-
-Marque cada item somente depois de executar o teste. As capturas documentam as telas, mas não são evidência de que login, rede ou respostas do Copilot foram testados.
-
-- [ ] Instalar o setup e abrir o GHC.
-- [ ] Autenticar com GitHub e confirmar que o catálogo de modelos carrega.
-- [ ] Iniciar uma conversa em Somente bate-papo e confirmar que a resposta aparece.
-- [ ] Em Manual, conferir que um comando aguarda confirmação.
-- [ ] Abrir todas as páginas de Configurações e verificar os controles descritos.
-- [ ] Sair da conta e confirmar que a tela de login aparece.
-
-Ainda não foram registrados resultados, versão do GHC, versão do Windows ou arquitetura. Anote esses dados ao executar a checklist; não infira compatibilidade com outros sistemas a partir de uma única máquina.
