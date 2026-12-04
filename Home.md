@@ -137,9 +137,9 @@ A partir da versão **0.1.3**, em Windows 8.1 ou superior, o setup oferece a op�
 
 <p><img src="https://github.com/user-attachments/assets/4d8e1680-58db-429c-85a7-03ba613ebfad" width="541" alt="Setup do GHC com opção experimental de runtime Python desmarcada" /></p>
 
-O runtime é um Python separado que o GHC usa para executar código e scripts; a opção não altera o Python interno do GHC.exe nem o Python instalado no Windows. Desmarcada, usa o Python **3.8.10** incluído no setup. Marcada, o instalador tenta baixar o runtime adequado e suas bibliotecas e validá-los antes da substituição. Se não houver um runtime selecionado para o sistema ou a preparação falhar, o instalador mantém ou restaura o runtime incluído. Na instalação inicial, a mensagem de conclusão informa a falha. Em uma atualização sem notas disponíveis, pode aparecer apenas **GHC foi atualizado**, sem o detalhe da falha. Se não for possível restaurar o runtime anterior, o setup informa um erro.
+O **Python Runtime** permite que o GHC execute códigos e scripts Python.
 
-A seleção depende das versões definidas no instalador, não de uma busca automática pela versão mais recente. O download exige internet e TLS compatível. O recurso é experimental e seu funcionamento depende do ambiente e das bibliotecas disponíveis.
+Ao marcar essa opção, o instalador tenta usar uma versão mais recente do runtime, adequada ao seu Windows. O recurso é **experimental** e requer conexão com a internet.
 
 ### Andamento e conclusão
 
