@@ -1,72 +1,114 @@
-# Guia rápido do GHC
+# Guia do GHC: instalação e uso básico
 
-O GHC é um aplicativo desktop para conversar com o GitHub Copilot e trabalhar com arquivos da pasta de trabalho. Esta página apresenta instalação, autenticação e os recursos básicos da interface. As opções exatas podem variar conforme a versão instalada.
+Este guia apresenta o primeiro acesso, os controles da tela principal e as configurações do GHC. As capturas foram preparadas para documentação: código de autenticação e caminhos locais foram ocultados; conversas reais não foram publicadas.
 
-## Instalar
+## Instalar o GHC
 
-1. Baixe **GHC-Setup.exe** na [página de releases](https://github.com/azevedosgustavo/GHC/releases).
-2. Execute o instalador e escolha o diretório. O padrão usado neste guia é `C:\GHC`.
-3. Selecione os atalhos desejados e conclua a instalação.
-4. Abra o GHC pelo atalho criado ou por `C:\GHC\GHC.exe`.
+1. Baixe o instalador **GHC-Setup.exe** na [página de releases](https://github.com/azevedosgustavo/GHC/releases).
+2. Execute o instalador, escolha o diretório e selecione os atalhos desejados. O diretório padrão deste guia é <code>C:&#92;GHC</code>.
+3. Ao concluir, abra o GHC pelo atalho ou por <code>C:&#92;GHC&#92;GHC.exe</code>.
 
-O diretório escolhido precisa permitir gravação; `C:\GHC` pode exigir permissões adicionais. Para desinstalar, use as configurações de aplicativos do Windows ou execute `C:\GHC\uninstall.exe`. Salve o trabalho antes de instalar ou desinstalar: o instalador pode encerrar processos chamados `GHC.exe`.
+A pasta de instalação precisa permitir gravação; <code>C:&#92;GHC</code> pode exigir permissões adicionais. Para desinstalar, use as configurações de aplicativos do Windows ou <code>C:&#92;GHC&#92;uninstall.exe</code>. Salve seu trabalho antes de instalar ou desinstalar: o instalador pode encerrar processos chamados GHC.exe.
 
-## Autenticar com o GitHub
+## Entrar com o GitHub
 
-1. Abra o GHC e clique em **Entrar com GitHub**.
-2. O aplicativo inicia a autenticação por código de dispositivo, abre a página oficial do GitHub e mostra um código temporário.
-3. Na página aberta, entre na sua conta GitHub com acesso ao Copilot e informe o código para autorizar o GHC.
-4. Aguarde o aplicativo concluir a conexão e carregar os modelos disponíveis para a conta.
+Na tela inicial, clique em **Entrar com GitHub**. O GHC inicia o login por código de dispositivo, abre a página oficial do GitHub e mostra um código temporário. Se necessário, use **Copiar código**; informe-o em github.com/login/device e autorize o acesso com uma conta que tenha acesso ao Copilot. O GHC aguarda a autorização e, ao concluir, carrega os modelos disponíveis para a conta.
 
-O GHC não pede a senha na própria janela. Não compartilhe o código temporário com outras pessoas. Se a autenticação for cancelada ou expirar, inicie o processo novamente pelo botão de login.
+Não compartilhe o código temporário nem o inclua em capturas públicas. Se cancelar ou deixar o código expirar, inicie o login novamente.
+
+<p><img src="https://github.com/user-attachments/assets/b918af33-fc1a-42ef-8a63-1a304fc88919" width="720" alt="Tela de login do GHC" /></p>
+<p><img src="https://github.com/user-attachments/assets/700386f2-28d4-4b55-b722-1991d1e350d7" width="720" alt="Autorização por código temporário, ocultado nesta captura" /></p>
 
 ## Tela principal
 
-- **Barra lateral:** iniciar conversa, navegar pelo histórico, mostrar conversas arquivadas e abrir configurações. Clique com o botão direito numa conversa para ver opções de arquivar ou excluir.
-- **Cabeçalho da conversa:** mostra a conversa atual e o estado da operação.
-- **Modelo:** o padrão é **Automático (GHC)**; também é possível escolher um modelo disponível manualmente. A disponibilidade depende da conta e do serviço.
-- **Modo de permissão:** escolha **Somente bate-papo**, **Manual** ou **Piloto automático** antes de enviar uma solicitação.
-- **Campo de mensagem:** escreva o pedido, anexe arquivos compatíveis se necessário e clique em **Enviar**. Durante uma operação, o botão pode ser usado para pedir que o GHC pare entre etapas.
+A área central mostra a conversa selecionada e, antes de começar, a pergunta **O que você quer fazer?**. O tema inicial acompanha o tema do Windows; o tema desta captura está escuro.
 
-### Entenda os modos de permissão
+<p><img src="https://github.com/user-attachments/assets/3419cf71-40c4-4d51-a4f9-9088b94766ca" width="760" alt="Tela principal do GHC sem dados de conversa" /></p>
 
-| Modo | Comportamento |
+### Barra lateral e menus
+
+- **Nova conversa** abre um rascunho para iniciar outra conversa.
+- **Conversas** lista o histórico. Selecione uma conversa para abri-la; clique com o botão direito para arquivar ou excluir.
+- **Arquivados / Ativos** alterna entre as conversas ativas e as arquivadas. O texto do botão indica para qual lista você pode alternar.
+- O menu **GHC** abre **Configurações** e **Sobre**.
+- O menu **Conversa** permite iniciar uma conversa, arquivar/desarquivar a selecionada, alternar entre ativos e arquivados e excluir a conversa selecionada.
+
+Excluir uma conversa pede confirmação e remove seu histórico do GHC; o aplicativo também tenta remover cópias gerenciadas de anexos associados. Arquivar apenas a retira da lista ativa.
+
+<p><img src="https://github.com/user-attachments/assets/c0bda1ee-e701-48b8-af7a-340cf6f107b7" width="430" alt="Menu GHC com Configurações e Sobre" /> <img src="https://github.com/user-attachments/assets/2ba5a281-30f9-42e1-8a37-b5c9827e6149" width="520" alt="Menu Conversa com ações para o histórico" /></p>
+
+### Campo de mensagem, modelo e permissões
+
+- **Campo de mensagem:** escreva o pedido. O GHC mostra as mensagens da conversa na área central.
+- **Automático (GHC):** seleciona automaticamente um modelo usando os recursos e o pedido. Também é possível escolher um modelo disponível na lista; catálogo e disponibilidade podem mudar conforme a conta.
+- **Modo de permissão:** selecione **Somente bate-papo**, **Manual** ou **Piloto automático** antes de enviar.
+- **Chat temporário (somente nesta sessão):** quando marcado antes da primeira mensagem, mantém a conversa apenas em memória durante a sessão; ela não é gravada no histórico local. Essa opção só aparece antes de iniciar a conversa.
+- **Anexar:** escolhe arquivos para enviar com a próxima mensagem. São aceitos, entre outros, texto UTF-8, imagens, PDF com texto, DOCX e XLSX; limite de 2 MiB por arquivo e 4 MiB por mensagem.
+- **Limpar:** remove os anexos selecionados do rascunho; não apaga o histórico da conversa.
+- **Enviar:** envia a mensagem. Enquanto o GHC está trabalhando, o botão muda para **Parar**; parar cancela entre etapas e não interrompe imediatamente uma chamada de rede ou comando já iniciado.
+
+<p><img src="https://github.com/user-attachments/assets/85eeee5d-413f-4559-95f9-63c794f2dd09" width="430" alt="Lista de modelos disponíveis no momento da captura" /> <img src="https://github.com/user-attachments/assets/d1b8eee6-3098-4571-9ee5-f7c91baa576a" width="430" alt="Opções de modo de permissão" /></p>
+
+| Modo | O que acontece |
 | --- | --- |
-| Somente bate-papo | Bloqueia ferramentas de comandos, mas ainda permite ler arquivos dentro da pasta de trabalho. |
-| Manual | Solicita confirmação para cada comando que o modelo quer executar. Revise comando e caminho antes de confirmar. |
-| Piloto automático | Depois de ativado, executa comandos permitidos sem confirmação individual. Use somente quando confiar no pedido e no conteúdo envolvido. |
+| Somente bate-papo | Bloqueia ferramentas de comandos, mas ainda permite que o modelo leia arquivos dentro da pasta de trabalho. |
+| Manual | O GHC pede confirmação para cada comando. Confira o comando, o caminho e os argumentos antes de permitir. |
+| Piloto automático | Depois de ativado, executa comandos permitidos sem confirmação individual. Use apenas quando confiar na solicitação e no conteúdo envolvido. |
 
-**Atenção:** comandos não são isolados na pasta de trabalho. Podem acessar ou alterar outros arquivos e usar a rede com as permissões do usuário. O botão Parar não interrompe imediatamente uma chamada de rede ou comando já iniciado.
-
-## Fluxo básico
-
-1. Confirme a pasta de trabalho indicada pelo GHC; altere-a se o projeto estiver em outro local.
-2. Escolha um modelo e o modo de permissão adequado. Para começar com mais segurança, mantenha **Somente bate-papo** ou use **Manual**.
-3. Inicie uma conversa, descreva o que precisa e inclua o contexto necessário.
-4. Se anexar arquivos, confira os itens selecionados antes de enviar. O limite é de 2 MiB por arquivo e 4 MiB por mensagem; os formatos compatíveis incluem texto UTF-8, imagens, PDF com texto, DOCX e XLSX.
-5. Leia a resposta. No modo Manual, confira cada comando proposto antes de autorizar sua execução.
+**Atenção:** comandos não são isolados na pasta de trabalho. Eles podem acessar ou alterar outros arquivos e usar a rede com as permissões do usuário. Ativar piloto automático como padrão também exige confirmação.
 
 ## Configurações
 
-Abra **Configurações** pelo botão na barra lateral ou pelo menu **GHC**. As páginas disponíveis são:
+Abra **Configurações** pelo botão na parte inferior da barra lateral ou pelo menu **GHC**. Use **Salvar** para aplicar as alterações; **Cancelar** fecha a janela sem salvá-las. As páginas ficam no menu à esquerda.
 
-- **Geral:** modo de permissão padrão, navegador usado pelo GHC, instruções pessoais para novas conversas e limite de contexto.
-- **Aparência:** tema do sistema, claro ou escuro; tamanho das fontes do menu e da conversa.
-- **Modelos:** modelo preferido e atualização da lista de modelos da conta.
-- **Pastas:** pasta para arquivos e anexos gerenciados e pasta de trabalho da sessão.
-- **Habilidades:** revisar, ativar ou desativar habilidades locais. Use somente conteúdo de fontes confiáveis; instruções de habilidades podem influenciar o modelo.
-- **Conta:** sair da conta e abrir a tela Sobre.
+### Geral
 
-## Checklist manual inicial
+Define o modo padrão de permissão, o navegador aberto pelo GHC, instruções pessoais para novas conversas e o limite de contexto. O valor **0** significa sem limite. A escolha de navegador vale para links abertos pelo GHC, não altera o navegador padrão do Windows.
 
-Marque cada item somente depois de executá-lo no ambiente que deseja validar:
+<p><img src="https://github.com/user-attachments/assets/c4812d84-171d-4ca7-80da-7a62b4f6c1ca" width="720" alt="Configurações gerais; instruções em branco e caminho do navegador" /></p>
 
-- [ ] Instalar o setup e abrir o GHC pelo atalho ou executável.
-- [ ] Entrar com GitHub e confirmar que a lista de modelos carrega.
-- [ ] Iniciar uma conversa em **Somente bate-papo** e confirmar que a resposta aparece.
-- [ ] Em **Manual**, verificar que uma solicitação de comando aguarda confirmação antes de executar.
-- [ ] Abrir cada página de Configurações e confirmar que os controles descritos aparecem.
-- [ ] Fechar e reabrir o aplicativo; confirmar que a sessão e preferências esperadas permanecem.
-- [ ] Sair da conta e confirmar que o GHC volta à tela de autenticação.
+### Aparência
 
-Esta checklist ainda não registra resultados de execução. Registre junto dos resultados a versão do GHC, a edição/versão do Windows e a arquitetura usados. Capturas de tela serão adicionadas após validar os fluxos em um perfil de demonstração sem dados pessoais.
+Escolha **Sistema**, **Claro** ou **Escuro**. Sistema acompanha a aparência do Windows e é o padrão inicial. Também é possível ajustar a fonte do menu (8–24) e a fonte da conversa (8–30). A imagem mostra o tema Escuro selecionado.
+
+<p><img src="https://github.com/user-attachments/assets/c22015cb-31e4-49fd-98b6-57a0a16d31f6" width="720" alt="Configurações de tema e fontes" /></p>
+
+### Modelos
+
+Escolha o modelo preferido ou **Automático (GHC)** e use **Atualizar modelos** para consultar a lista da conta. A mensagem de quantidade de modelos atualizados e os nomes exibidos são exemplos do momento da captura; podem mudar.
+
+<p><img src="https://github.com/user-attachments/assets/c85d3281-2069-4061-a906-bd5c3e2a3e8b" width="720" alt="Configurações de modelo e atualização do catálogo" /></p>
+
+### Pastas
+
+**Pasta de arquivos do GHC** define onde ficam cópias gerenciadas de anexos de conversas permanentes. **Procurar...** escolhe outra pasta. **Pasta de trabalho da sessão** mostra a pasta usada para a conversa; **Alterar pasta de trabalho...** permite selecionar outra. Os caminhos da captura foram ocultados por privacidade.
+
+<p><img src="https://github.com/user-attachments/assets/06cdb440-86dc-488c-922a-da2c5c1d7557" width="720" alt="Configurações de pastas com caminhos locais ocultados" /></p>
+
+### Habilidades
+
+A página lista as skills gerenciadas pelo usuário e permite revisar, adicionar um arquivo SKILL.md, descobrir uma pasta, ativar/desativar, remover e aplicar parâmetros enviados ao modelo. O seletor de arquivo filtra por SKILL.md.
+
+A tela alerta que skills automáticas da pasta de instalação são diferentes: elas são carregadas automaticamente e são desativadas retirando o arquivo dessa pasta. Revise as fontes antes de adicionar ou ativar skills. Scripts não são isolados e podem ser executados pelas ferramentas de comando, conforme o modo de permissão.
+
+<p><img src="https://github.com/user-attachments/assets/4a6d970c-1b27-487a-89c0-5db2aceaa8d9" width="720" alt="Configurações de habilidades" /></p>
+<p><img src="https://github.com/user-attachments/assets/db9cad67-9fa0-4884-9ded-d1b283f6d1fc" width="600" alt="Seletor de arquivo filtrado para SKILL.md" /></p>
+
+### Conta e Sobre
+
+**Sair da conta** encerra a sessão e retorna à tela de login. **Sobre o GHC** abre a janela com a identificação do aplicativo e o botão **Abrir projeto no GitHub**. O texto mostrado na janela Sobre é uma descrição do aplicativo, não comprova compatibilidade testada em cada versão do Windows.
+
+<p><img src="https://github.com/user-attachments/assets/e2fc9d40-70b4-4661-9a1a-a88868f0d4b5" width="720" alt="Página Conta" /> <img src="https://github.com/user-attachments/assets/4299cb95-fce7-4a42-854f-60a6f71205d0" width="390" alt="Janela Sobre o GHC" /></p>
+
+## Checklist de validação manual
+
+Marque cada item somente depois de executar o teste. As capturas documentam as telas, mas não são evidência de que login, rede ou respostas do Copilot foram testados.
+
+- [ ] Instalar o setup e abrir o GHC.
+- [ ] Autenticar com GitHub e confirmar que o catálogo de modelos carrega.
+- [ ] Iniciar uma conversa em Somente bate-papo e confirmar que a resposta aparece.
+- [ ] Em Manual, conferir que um comando aguarda confirmação.
+- [ ] Abrir todas as páginas de Configurações e verificar os controles descritos.
+- [ ] Sair da conta e confirmar que a tela de login aparece.
+
+Ainda não foram registrados resultados, versão do GHC, versão do Windows ou arquitetura. Anote esses dados ao executar a checklist; não infira compatibilidade com outros sistemas a partir de uma única máquina.
