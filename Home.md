@@ -125,6 +125,16 @@ A captura da versão **0.1.2** mostra <code>C:&#92;GHC</code>, os atalhos do Men
 
 <p><img src="https://github.com/user-attachments/assets/0bd12b47-a277-4136-8de4-5bb2dbde542f" width="542" alt="Opções do setup: diretório, atalhos, inicialização e execução ao concluir" /></p>
 
+### Runtime Python experimental no novo setup
+
+O setup mostrado abaixo é uma **versão em desenvolvimento**, proposta no [PR #51](https://github.com/azevedosgustavo/GHC/pull/51); pode ainda não estar disponível na release. Ele verifica o requisito mínimo de **Windows Vista SP2** antes de instalar.
+
+A partir do Windows 8.1, a opção **Usar a ultima versao do Python Runtime disponivel para seu sistema operacional (Experimental)** aparece desmarcada. Se selecionada, o setup tenta baixar e validar um runtime Python compatível e suas bibliotecas. Se isso falhar, informa o motivo e mantém o Python 3.8.10 incluído no setup. Sem marcar a opção, usa o runtime incluído. O Python interno do GHC não é alterado.
+
+A seleção usa versões definidas no instalador, que precisam ser atualizadas em novas versões do GHC. A opção depende de internet e permanece experimental; compatibilidade em todos os sistemas de destino ainda requer testes.
+
+<p><img src="https://raw.githubusercontent.com/wiki/azevedosgustavo/GHC/images/setup-runtime-experimental.png" width="542" alt="Novo setup GHC com opção experimental de runtime Python desmarcada" /></p>
+
 Durante o processo, a janela mostra o andamento. A imagem registra a etapa **Verificando dependências...**.
 
 <p><img src="https://github.com/user-attachments/assets/14d130c0-e7c3-43f5-b35c-2db59c689c4c" width="546" alt="Setup em andamento, verificando dependências" /></p>
