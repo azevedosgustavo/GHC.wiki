@@ -8,7 +8,7 @@ Este guia apresenta o primeiro acesso, os controles da tela principal e as confi
 2. Execute o instalador, escolha o diretório e selecione os atalhos desejados. O diretório padrão deste guia é <code>C:&#92;GHC</code>.
 3. Ao concluir, abra o GHC pelo atalho ou por <code>C:&#92;GHC&#92;GHC.exe</code>.
 
-A pasta de instalação precisa permitir gravação; <code>C:&#92;GHC</code> pode exigir permissões adicionais. Para desinstalar, use as configurações de aplicativos do Windows ou <code>C:&#92;GHC&#92;uninstall.exe</code>. Salve seu trabalho antes de instalar ou desinstalar: o instalador pode encerrar processos chamados GHC.exe.
+O instalador requer **Windows Vista SP2 ou superior**. A pasta de instalação precisa permitir gravação; <code>C:&#92;GHC</code> pode exigir permissões adicionais. Para desinstalar, use as configurações de aplicativos do Windows ou <code>C:&#92;GHC&#92;uninstall.exe</code>. Salve seu trabalho antes de instalar ou desinstalar: o instalador pode encerrar processos chamados GHC.exe.
 
 ## Entrar com o GitHub
 
@@ -94,6 +94,10 @@ A tela alerta que skills automáticas da pasta de instalação são diferentes: 
 <p><img src="https://github.com/user-attachments/assets/4a6d970c-1b27-487a-89c0-5db2aceaa8d9" width="720" alt="Configurações de habilidades" /></p>
 <p><img src="https://github.com/user-attachments/assets/db9cad67-9fa0-4884-9ded-d1b283f6d1fc" width="600" alt="Seletor de arquivo filtrado para SKILL.md" /></p>
 
+#### Inventário de aplicativos instalados
+
+A partir da versão **0.1.3**, o instalador cria um inventário local inicial de aplicativos encontrados no Windows. A skill automática **sys-installed-apps** orienta o GHC a consultar e manter esse inventário para aproveitar ferramentas já instaladas. Por exemplo, você pode pedir uma tarefa que use uma ferramenta instalada; o GHC pode consultá-lo antes de procurar ou instalar outra. O inventário pode ficar desatualizado, então o caminho da ferramenta deve ser conferido antes do uso. O uso ou instalação de ferramentas depende do modo de permissão.
+
 ### Conta e Sobre
 
 **Sair da conta** encerra a sessão e retorna à tela de login. **Sobre o GHC** abre a janela com a identificação do aplicativo e o botão **Abrir projeto no GitHub**. O texto mostrado na janela Sobre é uma descrição do aplicativo, não comprova compatibilidade testada em cada versão do Windows.
@@ -117,6 +121,8 @@ Quando uma versão nova estiver disponível, o GHC informa o número e pergunta 
 
 <p><img src="https://github.com/user-attachments/assets/28b233b3-5f0d-469e-8a5e-36ec04b11288" width="500" alt="Aviso de atualização disponível com opção de baixar o instalador" /></p>
 
+A partir da versão **0.1.3**, após executar o setup para atualizar uma instalação existente, o GHC apresenta as notas da versão quando consegue obtê-las no GitHub. Se elas não estiverem disponíveis, a atualização continua e mostra a mensagem **GHC foi atualizado**.
+
 ## Opções e conclusão do setup
 
 Na tela do setup, confira a **pasta de instalação** e use **Procurar...** para escolher outra. Você também pode optar por criar atalhos no Menu Iniciar e na Área de Trabalho, fixar na barra de tarefas e iniciar com o Windows minimizado na bandeja. **Executar ao concluir** define se o GHC será aberto ao término.
@@ -125,15 +131,17 @@ A captura da versão **0.1.2** mostra <code>C:&#92;GHC</code>, os atalhos do Men
 
 <p><img src="https://github.com/user-attachments/assets/0bd12b47-a277-4136-8de4-5bb2dbde542f" width="542" alt="Opções do setup: diretório, atalhos, inicialização e execução ao concluir" /></p>
 
-### Runtime Python experimental no novo setup
+### Runtime Python experimental
 
-O setup mostrado abaixo é uma **versão em desenvolvimento**, proposta no [PR #51](https://github.com/azevedosgustavo/GHC/pull/51); pode ainda não estar disponível na release. Ele verifica o requisito mínimo de **Windows Vista SP2** antes de instalar.
+A partir da versão **0.1.3**, em Windows 8.1 ou superior, o setup oferece a opção **Usar a última versão do Python Runtime disponível para seu sistema operacional (Experimental)**. A opção vem **desmarcada**; marque-a antes de clicar em **Instalar** se quiser experimentar um runtime mais recente. A imagem abaixo é de uma captura anterior à release e mostra **0.1.2** na janela.
 
-A partir do Windows 8.1, a opção **Usar a ultima versao do Python Runtime disponivel para seu sistema operacional (Experimental)** aparece desmarcada. Se selecionada, o setup tenta baixar e validar um runtime Python compatível e suas bibliotecas. Se isso falhar, informa o motivo e mantém o Python 3.8.10 incluído no setup. Sem marcar a opção, usa o runtime incluído. O Python interno do GHC não é alterado.
+<p><img src="https://github.com/user-attachments/assets/4d8e1680-58db-429c-85a7-03ba613ebfad" width="541" alt="Setup do GHC com opção experimental de runtime Python desmarcada" /></p>
 
-A seleção usa versões definidas no instalador, que precisam ser atualizadas em novas versões do GHC. A opção depende de internet e permanece experimental; compatibilidade em todos os sistemas de destino ainda requer testes.
+O runtime é um Python separado que o GHC usa para executar código e scripts; a opção não altera o Python interno do GHC.exe nem o Python instalado no Windows. Desmarcada, usa o Python **3.8.10** incluído no setup. Marcada, o instalador tenta baixar o runtime adequado e suas bibliotecas e validá-los antes da substituição. Se não houver um runtime selecionado para o sistema ou a preparação falhar, o instalador mantém ou restaura o runtime incluído. Na instalação inicial, a mensagem de conclusão informa a falha. Em uma atualização sem notas disponíveis, pode aparecer apenas **GHC foi atualizado**, sem o detalhe da falha. Se não for possível restaurar o runtime anterior, o setup informa um erro.
 
-<p><img src="https://raw.githubusercontent.com/wiki/azevedosgustavo/GHC/images/setup-runtime-experimental.png" width="542" alt="Novo setup GHC com opção experimental de runtime Python desmarcada" /></p>
+A seleção depende das versões definidas no instalador, não de uma busca automática pela versão mais recente. O download exige internet e TLS compatível. O recurso é experimental e seu funcionamento depende do ambiente e das bibliotecas disponíveis.
+
+### Andamento e conclusão
 
 Durante o processo, a janela mostra o andamento. A imagem registra a etapa **Verificando dependências...**.
 
