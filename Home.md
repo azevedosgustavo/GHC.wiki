@@ -100,6 +100,39 @@ A tela alerta que skills automáticas da pasta de instalação são diferentes: 
 
 <p><img src="https://github.com/user-attachments/assets/e2fc9d40-70b4-4661-9a1a-a88868f0d4b5" width="720" alt="Página Conta" /> <img src="https://github.com/user-attachments/assets/4299cb95-fce7-4a42-854f-60a6f71205d0" width="390" alt="Janela Sobre o GHC" /></p>
 
+
+## Bandeja do sistema
+
+No menu do ícone do GHC na área de notificação, você pode:
+
+- **Abrir:** mostrar a janela principal.
+- **Verificar atualizações:** procurar uma versão mais recente.
+- **Sair:** encerrar o aplicativo.
+
+<p><img src="https://github.com/user-attachments/assets/d724b5f7-450f-4f0b-b6cc-976c0c005a10" width="360" alt="Menu da bandeja do sistema com as opções Abrir, Verificar atualizações e Sair" /></p>
+
+### Baixar uma atualização
+
+Quando uma versão nova estiver disponível, o GHC informa o número e pergunta se deseja baixar o instalador. Na captura, a versão oferecida é **v0.1.2**. Escolher **Sim** inicia o download; o instalador **não é executado automaticamente**. Depois do download, execute o setup manualmente quando estiver pronto.
+
+<p><img src="https://github.com/user-attachments/assets/28b233b3-5f0d-469e-8a5e-36ec04b11288" width="500" alt="Aviso de atualização disponível com opção de baixar o instalador" /></p>
+
+## Opções e conclusão do setup
+
+Na tela do setup, confira a **pasta de instalação** e use **Procurar...** para escolher outra. Você também pode optar por criar atalhos no Menu Iniciar e na Área de Trabalho, fixar na barra de tarefas e iniciar com o Windows minimizado na bandeja. **Executar ao concluir** define se o GHC será aberto ao término.
+
+A captura da versão **0.1.2** mostra <code>C:&#92;GHC</code>, os atalhos do Menu Iniciar e da Área de Trabalho marcados, e **Executar ao concluir** marcado; as opções de fixação na barra de tarefas e inicialização com o Windows estão desmarcadas. Esses estados ilustram aquela captura e não representam necessariamente os padrões de outras versões. Revise as escolhas antes de clicar em **Instalar**.
+
+<p><img src="https://github.com/user-attachments/assets/0bd12b47-a277-4136-8de4-5bb2dbde542f" width="542" alt="Opções do setup: diretório, atalhos, inicialização e execução ao concluir" /></p>
+
+Durante o processo, a janela mostra o andamento. A imagem registra a etapa **Verificando dependências...**.
+
+<p><img src="https://github.com/user-attachments/assets/14d130c0-e7c3-43f5-b35c-2db59c689c4c" width="546" alt="Setup em andamento, verificando dependências" /></p>
+
+Ao terminar, aparece a mensagem **Instalação concluída**. Confirme em **OK** para fechar o aviso.
+
+<p><img src="https://github.com/user-attachments/assets/69e2e75d-3b8a-45d4-b150-dcfe278811ad" width="638" alt="Mensagem de instalação concluída" /></p>
+
 ## Checklist de validação manual
 
 Marque cada item somente depois de executar o teste. As capturas documentam as telas, mas não são evidência de que login, rede ou respostas do Copilot foram testados.
