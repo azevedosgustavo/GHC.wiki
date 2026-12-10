@@ -33,6 +33,8 @@ A área central mostra a conversa selecionada e, antes de começar, a pergunta *
 - O menu **GHC** abre **Configurações** e **Sobre**.
 - O menu **Conversa** permite iniciar uma conversa, arquivar/desarquivar a selecionada, alternar entre ativos e arquivados e excluir a conversa selecionada.
 
+Na versão em desenvolvimento, o botão **Sobre** também aparece no canto superior direito da tela principal. Veja [Sobre o GHC](#sobre-o-ghc).
+
 Excluir uma conversa pede confirmação e remove seu histórico do GHC; o aplicativo também tenta remover cópias gerenciadas de anexos associados. Arquivar apenas a retira da lista ativa.
 
 <p><img src="https://github.com/user-attachments/assets/c0bda1ee-e701-48b8-af7a-340cf6f107b7" width="430" alt="Menu GHC com Configurações e Sobre" /> <img src="https://github.com/user-attachments/assets/2ba5a281-30f9-42e1-8a37-b5c9827e6149" width="520" alt="Menu Conversa com ações para o histórico" /></p>
@@ -98,12 +100,29 @@ A tela alerta que skills automáticas da pasta de instalação são diferentes: 
 
 A partir da versão **0.1.3**, o instalador cria um inventário local inicial de aplicativos encontrados no Windows. A skill automática **sys-installed-apps** orienta o GHC a consultar e manter esse inventário para aproveitar ferramentas já instaladas. Por exemplo, você pode pedir uma tarefa que use uma ferramenta instalada; o GHC pode consultá-lo antes de procurar ou instalar outra. O inventário pode ficar desatualizado, então o caminho da ferramenta deve ser conferido antes do uso. O uso ou instalação de ferramentas depende do modo de permissão.
 
-### Conta e Sobre
+### Conta
 
-**Sair da conta** encerra a sessão e retorna à tela de login. **Sobre o GHC** abre a janela com a identificação do aplicativo e o botão **Abrir projeto no GitHub**. O texto mostrado na janela Sobre é uma descrição do aplicativo, não comprova compatibilidade testada em cada versão do Windows.
+Em **Configurações > Conta**, **Sair da conta** encerra a sessão e retorna à tela de login. **Sobre o GHC** abre a janela de informações do aplicativo.
 
-<p><img src="https://github.com/user-attachments/assets/e2fc9d40-70b4-4661-9a1a-a88868f0d4b5" width="720" alt="Página Conta" /> <img src="https://github.com/user-attachments/assets/4299cb95-fce7-4a42-854f-60a6f71205d0" width="390" alt="Janela Sobre o GHC" /></p>
+<p><img src="https://github.com/user-attachments/assets/e2fc9d40-70b4-4661-9a1a-a88868f0d4b5" width="720" alt="Página Conta" /></p>
 
+### Sobre o GHC
+
+Na release atual, acesse **Sobre** pelo menu **GHC** ou em **Configurações > Conta**. A janela identifica o aplicativo e oferece o botão **Abrir projeto no GitHub**.
+
+<p><img src="https://github.com/user-attachments/assets/4299cb95-fce7-4a42-854f-60a6f71205d0" width="390" alt="Janela Sobre da release atual" /></p>
+
+**Novidade em desenvolvimento:** o novo Sobre já está no código, mas ainda não integra a release pública atual. Após sua publicação, também poderá ser aberto pelo botão **Sobre**, no canto superior direito da tela principal, além dos acessos anteriores.
+
+<p><img src="https://github.com/user-attachments/assets/13a8b91e-2780-4d63-be37-8256f9b35d83" width="119" alt="Botão Sobre na tela principal da versão em desenvolvimento" /></p>
+
+O novo Sobre apresenta a versão do Windows, a versão instalada do GHC e a última release pública consultada diretamente no GitHub. A consulta é feita em segundo plano; sem acesso ao GitHub, a janela informa a falha em vez de mostrar a versão instalada como se fosse a última disponível.
+
+Os botões abrem a [Wiki](https://github.com/azevedosgustavo/GHC/wiki), o espaço de [dúvidas, problemas e melhorias](https://github.com/azevedosgustavo/GHC/discussions/57), o [site oficial](https://ghc-harness.vercel.app/) e o [repositório](https://github.com/azevedosgustavo/GHC). O acesso à licença fica desativado até que o documento Markdown seja publicado com conteúdo no GitHub.
+
+<p><img src="https://github.com/user-attachments/assets/687a986a-adb6-46dc-99e7-dd9edc189854" width="562" alt="Novo Sobre na versão em desenvolvimento" /></p>
+
+Os números da captura são exemplos do momento em que ela foi feita. A exibição da versão do Windows não comprova compatibilidade testada em todas as versões do sistema.
 
 ## Bandeja do sistema
 
