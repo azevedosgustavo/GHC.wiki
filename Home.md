@@ -120,7 +120,7 @@ O novo Sobre apresenta a versão do Windows, a versão instalada do GHC e a últ
 
 Os botões abrem a [Wiki](https://github.com/azevedosgustavo/GHC/wiki), o espaço de [dúvidas, problemas e melhorias](https://github.com/azevedosgustavo/GHC/discussions/57), o [site oficial](https://ghc-harness.vercel.app/) e o [repositório](https://github.com/azevedosgustavo/GHC). O acesso à licença fica desativado até que o documento Markdown seja publicado com conteúdo no GitHub.
 
-<p><img src="https://github.com/user-attachments/assets/687a986a-adb6-46dc-99e7-dd9edc189854" width="562" alt="Novo Sobre na versão em desenvolvimento" /></p>
+<p><img src="https://github.com/user-attachments/assets/dbbd2e85-4cef-4e41-80a9-2c86a2b4cff0" width="760" alt="Novo Sobre e botão na tela principal, com conversas de teste" /></p>
 
 Os números da captura são exemplos do momento em que ela foi feita. A exibição da versão do Windows não comprova compatibilidade testada em todas as versões do sistema.
 
