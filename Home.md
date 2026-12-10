@@ -33,7 +33,7 @@ A área central mostra a conversa selecionada e, antes de começar, a pergunta *
 - O menu **GHC** abre **Configurações** e **Sobre**.
 - O menu **Conversa** permite iniciar uma conversa, arquivar/desarquivar a selecionada, alternar entre ativos e arquivados e excluir a conversa selecionada.
 
-Na versão em desenvolvimento, o botão **Sobre** também aparece no canto superior direito da tela principal. Veja [Sobre o GHC](#sobre-o-ghc).
+O botão **Sobre** fica no canto superior direito da tela principal. Veja [Sobre o GHC](#sobre-o-ghc).
 
 Excluir uma conversa pede confirmação e remove seu histórico do GHC; o aplicativo também tenta remover cópias gerenciadas de anexos associados. Arquivar apenas a retira da lista ativa.
 
@@ -108,21 +108,25 @@ Em **Configurações > Conta**, **Sair da conta** encerra a sessão e retorna à
 
 ### Sobre o GHC
 
-Na release atual, acesse **Sobre** pelo menu **GHC** ou em **Configurações > Conta**. A janela identifica o aplicativo e oferece o botão **Abrir projeto no GitHub**.
+Abra o **Sobre** pelo botão no canto superior direito da tela principal, pelo menu **GHC** ou em **Configurações > Conta**.
 
-<p><img src="https://github.com/user-attachments/assets/4299cb95-fce7-4a42-854f-60a6f71205d0" width="390" alt="Janela Sobre da release atual" /></p>
+<p><img src="https://github.com/user-attachments/assets/13a8b91e-2780-4d63-be37-8256f9b35d83" width="119" alt="Botão Sobre na tela principal" /></p>
 
-**Novidade em desenvolvimento:** o novo Sobre já está no código, mas ainda não integra a release pública atual. Após sua publicação, também poderá ser aberto pelo botão **Sobre**, no canto superior direito da tela principal, além dos acessos anteriores.
-
-<p><img src="https://github.com/user-attachments/assets/13a8b91e-2780-4d63-be37-8256f9b35d83" width="119" alt="Botão Sobre na tela principal da versão em desenvolvimento" /></p>
-
-O novo Sobre apresenta a versão do Windows, a versão instalada do GHC e a última release pública consultada diretamente no GitHub. A consulta é feita em segundo plano; sem acesso ao GitHub, a janela informa a falha em vez de mostrar a versão instalada como se fosse a última disponível.
+A janela apresenta a versão do Windows, a versão instalada do GHC e a última release pública consultada diretamente no GitHub. A consulta é feita em segundo plano; sem acesso ao GitHub, a janela informa a falha em vez de mostrar a versão instalada como se fosse a última disponível.
 
 Os botões abrem a [Wiki](https://github.com/azevedosgustavo/GHC/wiki), o espaço de [dúvidas, problemas e melhorias](https://github.com/azevedosgustavo/GHC/discussions/57), o [site oficial](https://ghc-harness.vercel.app/) e o [repositório](https://github.com/azevedosgustavo/GHC). O acesso à licença fica desativado até que o documento Markdown seja publicado com conteúdo no GitHub.
 
-<p><img src="https://github.com/user-attachments/assets/dbbd2e85-4cef-4e41-80a9-2c86a2b4cff0" width="760" alt="Novo Sobre e botão na tela principal, com conversas de teste" /></p>
+<p><img src="https://github.com/user-attachments/assets/dbbd2e85-4cef-4e41-80a9-2c86a2b4cff0" width="760" alt="Sobre e botão na tela principal, com conversas de teste" /></p>
 
 Os números da captura são exemplos do momento em que ela foi feita. A exibição da versão do Windows não comprova compatibilidade testada em todas as versões do sistema.
+
+<details><summary>Sobre em versões anteriores</summary>
+
+Em versões anteriores, a janela oferecia o botão **Abrir projeto no GitHub**.
+
+<p><img src="https://github.com/user-attachments/assets/4299cb95-fce7-4a42-854f-60a6f71205d0" width="390" alt="Janela Sobre de versão anterior" /></p>
+
+</details>
 
 ## Bandeja do sistema
 
